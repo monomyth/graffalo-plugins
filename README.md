@@ -54,6 +54,11 @@ never transcribe base64 through generated text. If OpenCode cannot save them,
 return the private browser download link and state that limitation. Do not make
 the document public to deliver a file.
 
+On OpenCode 2.x, Code Mode can pass the export receipt directly to
+`tools.opencode.read_mcp_resource`, retaining the original file attachment.
+Prefer that programmatic chain to asking a model to copy the opaque resource
+URI. The local-harness guide includes the tested PDF recipe.
+
 ## Access and disconnect
 
 Free accounts can create and edit five custom diagrams plus built-in demos,
