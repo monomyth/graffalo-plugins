@@ -18,6 +18,13 @@ in this package. Never paste a credential into a conversation.
 | OpenAI submission / ChatGPT | Use `openai.zip`, with explicit CIMD configuration in `mcp.json`; choose **With MCP** in the plugin submission flow | All six workflows passed owner testing in ChatGPT web through a private skills wrapper; public submission and final authorization checks remain |
 | Grok Build | Extract `grok-build.zip`, validate with `grok plugin validate <directory>`, then install that directory with `grok plugin install <directory> --trust` after reviewing it | Grok 1.0.73: six skills, production OAuth, create/edit/preview, natural refresh and scoped denial passed; original files use the verified stream helper below |
 | Grok Bot | In Connect apps, add a custom Streamable HTTP server using the endpoint above and browser authorization; use the shared skill instructions if supported | Custom MCP availability depends on your account; not a Grok Bot catalog listing |
+| Pi | Install `pi.zip` as a local Pi package, then add/login to the native MCP server separately | Six shared skills; see the local-harness guide for versioned checks and model limitations |
+| OpenCode | Merge `opencode.json` and copy the six `.opencode/skills/` folders from `opencode.zip` into your project | Native MCP OAuth and skills; no executable JavaScript plugin required |
+
+For Pi/OpenCode installation and local Ollama provider setup, use the
+[local-harness guide](https://graffalo.io/docs/agents/local-harnesses.md).
+Ollama supplies the model, while the harness calls Graffalo's hosted MCP tools.
+Local inference does not make diagram processing offline.
 
 The OpenAI build adds the documented `extensions.com.openai.auth` server field.
 The portable build stays within the published Agent Plugins 1.0 MCP schema,
