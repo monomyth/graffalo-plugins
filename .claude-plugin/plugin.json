@@ -1,0 +1,22 @@
+{
+  "name": "graffalo",
+  "displayName": "Graffalo",
+  "version": "0.1.9",
+  "description": "Create, inspect and refine connected diagrams in your Graffalo account.",
+  "author": {
+    "name": "Mriya Research LLC",
+    "email": "support@graffalo.io",
+    "url": "https://graffalo.io"
+  },
+  "homepage": "https://graffalo.io",
+  "repository": "https://github.com/monomyth/graffalo-plugins",
+  "license": "MIT",
+  "keywords": ["diagrams", "graphs", "architecture", "database", "sequence", "mcp"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://graffalo.io/docs/agents/",
+  "supportUrl": "https://graffalo.io/help.html",
+  "privacyPolicyUrl": "https://graffalo.io/privacy",
+  "termsOfServiceUrl": "https://graffalo.io/terms",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
