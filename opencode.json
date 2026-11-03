@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "graffalo": {
+      "type": "remote",
+      "url": "https://graffalo.io/mcp",
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "graffalo",
+  "version": "0.1.9",
+  "variant": "opencode",
+  "endpoint": "https://graffalo.io/mcp",
+  "files": [
+    {
+      "path": ".opencode/skills/graffalo-database-schema/SKILL.md",
+      "bytes": 4362,
+      "sha256": "68ba04ead5452ad6d68bd50ce4d77b4be4bd6e273bbf98e629990acbed0453e6"
+    },
+    {
+      "path": ".opencode/skills/graffalo-diagram-from-source/SKILL.md",
+      "bytes": 7895,
+      "sha256": "794199facfbdd76b8eece091c34cc90fba53c1682898505abc519b693109105a"
+    },
+    {
+      "path": ".opencode/skills/graffalo-repo-architecture/SKILL.md",
+      "bytes": 4251,
+      "sha256": "7437ad72b0f2adfe1ccb2c56170ef4f71ef369c2ff5c509590f59a9e2c216c96"
+    },
+    {
+      "path": ".opencode/skills/graffalo-review/SKILL.md",
+      "bytes": 6330,
+      "sha256": "d1a235d7d80322aa5d1a40cd25f3b427b0ca2f8ca509b64874ec55b30d2fcd98"
+    },
+    {
+      "path": ".opencode/skills/graffalo-sequence-diagram/SKILL.md",
+      "bytes": 3730,
+      "sha256": "afd434fe04ffc1fe67d3fec8d020a376169f37215faeed0567b9db8405464ca6"
+    },
+    {
+      "path": ".opencode/skills/graffalo-setup/SKILL.md",
+      "bytes": 3444,
+      "sha256": "9d632fc90e2061080d2859104ee0e58c51dd663fa0de40e538e8a50c75b88cac"
+    },
+    {
+      "path": "assets/icon.png",
+      "bytes": 8255,
+      "sha256": "d482ad9d3c444ca4b24a595d7b010d1487015d85226d921f4d5049937d866ace"
+    },
+    {
+      "path": "assets/logo.png",
+      "bytes": 44238,
+      "sha256": "775d925e6aa6ed32e7b9203975173bf87fa6f1f012b7ea373e683c8b59917f16"
+    },
+    {
+      "path": "BRANDING.md",
+      "bytes": 469,
+      "sha256": "4248dbdc28209d7192bef144fa9d8410060bb9896ea260962d80e7e125b94845"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1374,
+      "sha256": "83d1c76eb09825f4317bbc0a99e9cb146182e5a84882e995e75fb4cd943dc36a"
+    },
+    {
+      "path": "opencode.json",
+      "bytes": 177,
+      "sha256": "45cee937a23ee101393079327816dbd256df58cbd040916a2afc6f421cebccd3"
+    },
+    {
+      "path": "package.json",
+      "bytes": 445,
+      "sha256": "570dc50ae1ee1aeeeb2227fabf1a97144b166f6d8ff532b3c0971f329975b274"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3089,
+      "sha256": "5e9e6685d8873dcc365be5d1e48b643cfbf94d0fda4b637d4d54dfcd1830f591"
+    }
+  ]
+}
