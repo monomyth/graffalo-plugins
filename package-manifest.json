@@ -1,6 +1,6 @@
 {
   "name": "graffalo",
-  "version": "0.1.6",
+  "version": "0.1.9",
   "variant": "portable",
   "endpoint": "https://graffalo.io/mcp",
   "files": [
@@ -31,43 +31,43 @@
     },
     {
       "path": "plugin.json",
-      "bytes": 6128,
-      "sha256": "177beff400abb1338c15bdeb0f27ea16b43bbfceccd0e7d01c209d6b3384b3fa"
+      "bytes": 6236,
+      "sha256": "d892189d5283a89813a3fd53e36ec04a3c767c5ede506f77683f069b161dd68e"
     },
     {
       "path": "README.md",
-      "bytes": 9661,
-      "sha256": "fdba33bcc65059def43e49fb5c7dff9f40a6ae573bfdf5ea67d8740a59c74dc8"
+      "bytes": 10662,
+      "sha256": "c8817075ee7e7650edcb7ff965213e6170dbd0431c3bd29d56651e086a6dacd1"
     },
     {
       "path": "skills/graffalo-database-schema/SKILL.md",
-      "bytes": 4036,
-      "sha256": "0a38f6748346efa7377202a40deef25090cfad8df7534ed5bdb3e81d4665cc1b"
+      "bytes": 4362,
+      "sha256": "68ba04ead5452ad6d68bd50ce4d77b4be4bd6e273bbf98e629990acbed0453e6"
     },
     {
       "path": "skills/graffalo-diagram-from-source/SKILL.md",
-      "bytes": 7492,
-      "sha256": "b123accdd716dd7d09dd065e2de2369a46b8a3aebb25d39455e3cdc6bfe98dd9"
+      "bytes": 7895,
+      "sha256": "794199facfbdd76b8eece091c34cc90fba53c1682898505abc519b693109105a"
     },
     {
       "path": "skills/graffalo-repo-architecture/SKILL.md",
-      "bytes": 3925,
-      "sha256": "c13af4e45d36c0ce0942a9f0157706e9811b1ba293699214166770cfa5802ced"
+      "bytes": 4251,
+      "sha256": "7437ad72b0f2adfe1ccb2c56170ef4f71ef369c2ff5c509590f59a9e2c216c96"
     },
     {
       "path": "skills/graffalo-review/SKILL.md",
-      "bytes": 5610,
-      "sha256": "6b3e0ba0e00d96de71c8445e85ac469d19875f3a443bcfa45600f7af2a72609a"
+      "bytes": 6330,
+      "sha256": "d1a235d7d80322aa5d1a40cd25f3b427b0ca2f8ca509b64874ec55b30d2fcd98"
     },
     {
       "path": "skills/graffalo-sequence-diagram/SKILL.md",
-      "bytes": 3391,
-      "sha256": "94d66d03dccd93261607fe2917b63c9e203a4b14a4b5bb4dc4a27a464153d302"
+      "bytes": 3730,
+      "sha256": "afd434fe04ffc1fe67d3fec8d020a376169f37215faeed0567b9db8405464ca6"
     },
     {
       "path": "skills/graffalo-setup/SKILL.md",
-      "bytes": 3249,
-      "sha256": "7a40811212f5e84de76116f48ec1cdf8df49df2430309b2e610b2bed37e1f2b6"
+      "bytes": 3444,
+      "sha256": "9d632fc90e2061080d2859104ee0e58c51dd663fa0de40e538e8a50c75b88cac"
     }
   ]
 }

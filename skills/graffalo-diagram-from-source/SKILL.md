@@ -59,7 +59,8 @@ into node metadata. Do not store credentials or unrelated personal information.
 ## Apply and inspect
 
 For a full new document, call `validate_diagram` before `create_document`. For an
-existing diagram, use semantic `apply_operations` with stable IDs and its revision;
+existing diagram, use the independently exposed editing tools with stable IDs
+and its revision; use the typed `apply_operations` batch for interdependent edits;
 dry-run complex batches. A dry run validates proposed JSON but does not render or
 save it, and does not reserve the revision. Preserve styles and unrelated content.
 
@@ -105,3 +106,8 @@ If the client cannot save tool text either, return the private browser download
 link and state that an authenticated browser is required.
 
 Do not transcribe or repair base64 with model-generated text. Save raw tool output programmatically. In Grok Build headless mode the adapter README documents `scripts/save-grok-exports.py`, an explicitly invoked verified stream saver. If raw bytes cannot be saved, return the private browser download link and state that client-side file saving is unavailable. Never claim a mismatched hash passed.
+
+`get_schema` describes document files only; it is not needed to discover editing
+actions. Use each advertised tool schema directly. For a requested proposal, use
+the matching `propose_*` tool (or the typed atomic `propose_operations` batch).
+A submitted proposal is pending human review and has not changed the live diagram.

@@ -25,12 +25,14 @@ An HTML Vercel login page means a protected/wrong deployment, not a Graffalo OAu
 response. The public plugin has no bypass header.
 
 Free accounts can create and edit five custom diagrams plus built-in demos in the browser and through MCP/plugins. Unchanged demos do not count. The first saved edit turns a demo into a custom diagram using one slot, and a fresh original remains available. Further edits do not use more slots. Deleting a custom diagram frees a slot only once fewer than five remain. Existing work remains readable and editable after downgrade, even above five; new creation waits until below the limit. PNG, SVG and PDF support unlimited branded output. Set `branded:false` for a clean file: Free has one clean export per rolling 24 hours, shared across formats, browser and MCP. Exact-file retries and chunk retrieval do not spend twice. Mermaid source exports use the clean allowance. Imports and built-in chat still require trial/Pro. Matching OAuth scopes and document permissions always apply; existing preview-only grants must reconnect to authorize graph reads and edits. A read-only grant cannot edit. A document-restricted grant cannot create new documents.
-The user can manage their plan in Graffalo's browser UI; do not collect payment
-details, create checkout sessions or promise an automatic upgrade.
+Explain an access limit neutrally when it affects the requested task. Do not
+promote upgrades or trials, collect payment details, create checkout sessions,
+initiate subscriptions or link to checkout. An informational plan description is
+not permission to start a purchase. Offer an available diagram action when useful.
 
 Report a concise connection result and ask which diagram task they want only if
 they have not already supplied one. Do not create a disposable example merely
-to prove setup. For a requested task, get the schema, use authorized documents,
+to prove setup. For a requested task, use each tool's complete input schema and authorized documents,
 and inspect the actual saved `render` result before claiming visual success.
 
 To disconnect server access, point to Account settings → Connected agents in

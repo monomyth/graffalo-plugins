@@ -6,7 +6,7 @@ description: Inspect and improve an existing Graffalo diagram while preserving i
 # Review a Graffalo diagram
 
 Use the intended document and configured server; verify its identity through
-`get_schema` and bounded `search_documents` metadata (`list_documents` on older
+`get_connection_status` and bounded `search_documents` metadata (`list_documents` on older
 servers). With graph access, read `get_document` and its
 revision. With a preview-only grant, inspect permitted metadata and `render`
 and provide a visual critique without pretending to inspect hidden graph data.
@@ -38,7 +38,12 @@ evidence is absent, distinguish visual findings from semantic uncertainty.
 
 ## Make the smallest useful edit
 
-Use `apply_operations` with the read revision and stable IDs. Merge existing rich
+Prefer the independently exposed actions (`update_node`, `update_edge`,
+`rename_document`, `create_group`, `set_node_group`, `route_edges`) with the read
+revision and stable IDs. Each accepts `document_id`, `revision`, an `input` object
+containing its action fields, optional `dry_run` and `idempotency_key`.
+Use `apply_operations` only when related changes must commit atomically; its
+finite schema lists the same individually exposed actions. Merge existing rich
 arrays before replacing `details.fields`/`inputs`/`outputs`; update nodes rather
 than deleting and recreating them. Deleting a node removes its incident edges.
 Removing a table row/socket requires removing or reconnecting its incident wires
@@ -85,3 +90,8 @@ If the client cannot save tool text either, return the private browser download
 link and state that an authenticated browser is required.
 
 Do not transcribe or repair base64 with model-generated text. Save raw tool output programmatically. In Grok Build headless mode the adapter README documents `scripts/save-grok-exports.py`, an explicitly invoked verified stream saver. If raw bytes cannot be saved, return the private browser download link and state that client-side file saving is unavailable. Never claim a mismatched hash passed.
+
+`get_schema` describes document files only; it is not needed to discover editing
+actions. Use each advertised tool schema directly. For a requested proposal, use
+the matching `propose_*` tool (or the typed atomic `propose_operations` batch).
+A submitted proposal is pending human review and has not changed the live diagram.

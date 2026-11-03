@@ -21,7 +21,7 @@ do not silently drop messages or convert ordering into a normal graph layout.
 
 Keep stable participant/message/event IDs. Existing sequences use their recorded
 event order and participant layout; preserve these when changing labels or
-styles. Respect the native sequence representation returned by `get_schema`
+styles. Respect the saved sequence representation in `get_document` and the import guide
 instead of hand-positioning lifelines as unrelated boxes. Use annotations for
 additional context and explicit groups/panels for side-by-side comparisons.
 
@@ -47,3 +47,8 @@ If the client cannot save tool text either, return the private browser download
 link and state that an authenticated browser is required.
 
 Do not transcribe or repair base64 with model-generated text. Save raw tool output programmatically. In Grok Build headless mode the adapter README documents `scripts/save-grok-exports.py`, an explicitly invoked verified stream saver. If raw bytes cannot be saved, return the private browser download link and state that client-side file saving is unavailable. Never claim a mismatched hash passed.
+
+`get_schema` describes document files only; it is not needed to discover editing
+actions. Use each advertised tool schema directly. For a requested proposal, use
+the matching `propose_*` tool (or the typed atomic `propose_operations` batch).
+A submitted proposal is pending human review and has not changed the live diagram.

@@ -67,8 +67,8 @@ Then try one of these requests:
 - “Draw a sequence diagram of this HTTP request, including the stated timings.”
 - “Review this diagram for overlapping labels; explain fixes before editing.”
 
-Free accounts can create and edit five custom diagrams plus built-in demos in the browser and through MCP/plugins. Unchanged demos do not count. The first saved edit uses one custom-diagram slot; a fresh original remains available. Further edits do not use more slots. Deleting a custom diagram frees a slot only once fewer than five remain. Existing work remains readable and editable after downgrade, even above five; new creation waits until below the limit. PNG, SVG and PDF support unlimited branded output. Set `branded:false` for a clean file: Free has one clean export per rolling 24 hours, shared across formats, browser and MCP. Exact-file retries and chunk retrieval do not spend twice. Mermaid source exports use the clean allowance. Imports and built-in chat still require trial/Pro. Matching OAuth scopes and document permissions always apply; existing preview-only grants must reconnect to authorize graph reads and edits. Change plans only in Graffalo's
-browser UI; this integration does not accept payment details.
+Free accounts can create and edit five custom diagrams plus built-in demos in the browser and through MCP/plugins. Unchanged demos do not count. The first saved edit uses one custom-diagram slot; a fresh original remains available. Further edits do not use more slots. Deleting a custom diagram frees a slot only once fewer than five remain. Existing work remains readable and editable after downgrade, even above five; new creation waits until below the limit. PNG, SVG and PDF support unlimited branded output. Set `branded:false` for a clean file: Free has one clean export per rolling 24 hours, shared across formats, browser and MCP. Exact-file retries and chunk retrieval do not spend twice. Mermaid source exports use the clean allowance. Imports and built-in chat still require trial/Pro. Matching OAuth scopes and document permissions always apply; existing preview-only grants must reconnect to authorize graph reads and edits. Explain access limits neutrally. This integration does not promote upgrades or
+trials, accept payment details, initiate subscriptions or link to checkout.
 
 Skills preserve stable IDs, compare revisions, inspect saved renders and keep
 source uncertainty visible. Sharing, publication and deletion require a direct
@@ -135,3 +135,19 @@ The helper is an explicitly invoked command, not an automatic plugin hook.
 For interactive clients that cannot save raw tool bytes, return the receipt's
 private browser download link instead. It requires the user's Graffalo sign-in;
 do not describe it as a file already downloaded or create a public sharing link.
+
+### Explicit editing tools
+
+Every supported edit is exposed with its own complete input schema and safety
+annotations: for example `add_node`, `update_node`, `add_edge`, `create_group`,
+`set_node_group`, `route_edges` and `set_diagram_scheme`. Use `document_id`,
+`revision`, `input` (the action fields), `dry_run` and `idempotency_key`.
+The corresponding `propose_*` actions save a pending suggestion for human review;
+they never apply it. `get_schema` is a document-file reference, not operation
+discovery. The finite `apply_operations` / `propose_operations` batches remain
+available for atomic interdependent edits and existing clients. Every batch
+variant is independently exposed; unknown actions are rejected.
+
+Sharing and comment changes also have separate tools, with the same consent,
+scope and optimistic-version safeguards. A new tool never expands an existing
+OAuth grant. Refresh the client's tool list after a server update.
