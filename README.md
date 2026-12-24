@@ -13,11 +13,11 @@ in this package. Never paste a credential into a conversation.
 
 | Package | Installation path | Current status |
 | --- | --- | --- |
+| [Codex](#codex-and-chatgpt) | In the ChatGPT desktop app, open **Plugins** and search for **Graffalo**. In Codex CLI, open `/plugins`. | Install the official Graffalo plugin, connect your account and start a new session. |
+| [ChatGPT](#codex-and-chatgpt) | Find **Graffalo** in the [Plugins directory](https://chatgpt.com/plugins) and choose **Connect**. | Published by Mriya Research LLC. Includes six skills and the hosted MCP server. |
 | [Claude Code](#claude-code) | `claude plugin install graffalo --marketplace monomyth/graffalo-plugins` | Six skills and one MCP server. [Claude ZIP](https://github.com/monomyth/graffalo-plugins/releases/download/v0.1.9/claude.zip) · [Source](https://github.com/monomyth/graffalo-plugins/tree/claude) |
 | Claude web / Desktop | Add a custom web connector for `https://graffalo.io/mcp` and sign in | The connector provides the tools. The plugin also includes the six skills. |
-| Codex desktop / CLI | Use `codex.zip`, with `.codex-plugin/plugin.json`, explicit component paths and `.mcp.json` | Codex 0.163.0: OAuth, account, create/read/edit and PNG delivery passed; owner confirmed PDF. Native permission/refresh/revocation checks remain |
 | Portable Agent Plugins | Root `plugin.json` and `mcp.json`; suitable for Cursor's Agent Plugins loader | Native loading, OAuth, creation/edit/preview and scoped denial/revocation passed; remaining cases tracked in the client guide |
-| OpenAI submission / ChatGPT | Use `openai.zip`, with explicit CIMD configuration in `mcp.json`; choose **With MCP** in the plugin submission flow | All six workflows passed owner testing in ChatGPT web through a private skills wrapper; public submission and final authorization checks remain |
 | Grok Build | Extract `grok-build.zip`, validate with `grok plugin validate <directory>`, then install that directory with `grok plugin install <directory> --trust` after reviewing it | Grok 1.0.73: six skills, production OAuth, create/edit/preview, natural refresh and scoped denial passed; original files use the verified stream helper below |
 | Grok Bot | In Connect apps, add a custom Streamable HTTP server using the endpoint above and browser authorization; use the shared skill instructions if supported | Custom MCP availability depends on your account; not a Grok Bot catalog listing |
 | Pi | Install `pi.zip` as a local Pi package, then add/login to the native MCP server separately | Six shared skills; see the local-harness guide for versioned checks and model limitations |
@@ -27,6 +27,23 @@ For Pi/OpenCode installation and local Ollama provider setup, use the
 [local-harness guide](https://graffalo.io/docs/agents/local-harnesses.md).
 Ollama supplies the model, while the harness calls Graffalo's hosted MCP tools.
 Local inference does not make diagram processing offline.
+
+### Codex and ChatGPT
+
+Install **Graffalo** by **Mriya Research LLC** from [Plugins](https://chatgpt.com/plugins).
+In Codex CLI, use `/plugins` to browse your marketplaces. If the OpenAI
+catalog is available, you can also install from a terminal with
+
+```sh
+codex plugin add graffalo@openai-curated-remote
+```
+
+Connect Graffalo when prompted, review the requested permissions and start a new
+chat or Codex session. Ask “Which Graffalo account am I using and what can I do?”
+
+If your Codex setup uses a local marketplace, the [Codex ZIP](https://github.com/monomyth/graffalo-plugins/releases/download/v0.1.9/codex.zip)
+is available for manual installation. The published plugin needs no ZIP.
+See [OpenAI’s plugin guide](https://learn.chatgpt.com/docs/plugins) for supported clients.
 
 ### Claude Code
 
@@ -50,12 +67,10 @@ GitHub independently of Anthropic’s directory.
 The OpenAI build adds the documented `extensions.com.openai.auth` server field.
 The portable build stays within the published Agent Plugins 1.0 MCP schema,
 which currently rejects that field. Do not treat the two formats as identical.
-Codex 0.163.0 loads the portable package's skills but does not discover its MCP
-server. Use the separate Codex adapter: its compatibility manifest explicitly
-declares `./.mcp.json` with the `http` transport. It still connects to the same
-Streamable HTTP endpoint with native OAuth discovery; it contains no token,
-header or custom login script. A portable manifest must not be added alongside
-the adapter, because it takes precedence over the compatibility manifest.
+For manual Codex installations, use `codex.zip`. In tests with Codex 0.163.0,
+loading the raw portable package exposed the skills but missed the MCP server.
+The Codex adapter declares `./.mcp.json` with the `http` transport. Keep its
+compatibility manifest separate from the portable manifest.
 Grok Build's Claude-compatible adapter uses transport `http`, not the portable
 schema's `streamable-http` spelling. The portable repository root is not a
 Grok Build package: use the separately released Grok Build ZIP for sideloading.
@@ -105,10 +120,9 @@ that permission. Private document URLs do not give recipients access.
 
 ## Troubleshooting and disconnect
 
-- Skills available but no Graffalo tools: check that you installed `codex.zip`
-  for Codex, then use the native MCP connection action. Signing into Graffalo's
-  website alone does not authorize the agent. Repeated sign-outs do not repair
-  a missing server declaration.
+- Skills available but no Graffalo tools: check the plugin’s connection, then
+  start a new session. For a manual Codex install, verify you used `codex.zip`.
+  Signing into Graffalo’s website alone does not authorize the agent.
 - A 401 means sign in/reconnect through the client; a scope challenge requires
   reviewing the additional requested access. Do not silently broaden consent.
 - `upgrade_required` means the requested feature needs a trial/membership.
