@@ -1,0 +1,22 @@
+{
+  "name": "graffalo-plugins",
+  "owner": {
+    "name": "Mriya Research LLC",
+    "email": "support@graffalo.io"
+  },
+  "metadata": {
+    "description": "Diagramming skills and the Graffalo MCP connection for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "graffalo",
+      "description": "Create, inspect and refine connected diagrams in your Graffalo account.",
+      "source": {
+        "source": "github",
+        "repo": "monomyth/graffalo-plugins",
+        "ref": "claude",
+        "sha": "fd2543a72c76fce5f5f41bf5f5542bbfbb754372"
+      }
+    }
+  ]
+}

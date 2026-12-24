@@ -13,6 +13,8 @@ in this package. Never paste a credential into a conversation.
 
 | Package | Installation path | Current status |
 | --- | --- | --- |
+| [Claude Code](#claude-code) | `claude plugin install graffalo --marketplace monomyth/graffalo-plugins` | Six skills and one MCP server. [Claude ZIP](https://github.com/monomyth/graffalo-plugins/releases/download/v0.1.9/claude.zip) · [Source](https://github.com/monomyth/graffalo-plugins/tree/claude) |
+| Claude web / Desktop | Add a custom web connector for `https://graffalo.io/mcp` and sign in | The connector provides the tools. The plugin also includes the six skills. |
 | Codex desktop / CLI | Use `codex.zip`, with `.codex-plugin/plugin.json`, explicit component paths and `.mcp.json` | Codex 0.163.0: OAuth, account, create/read/edit and PNG delivery passed; owner confirmed PDF. Native permission/refresh/revocation checks remain |
 | Portable Agent Plugins | Root `plugin.json` and `mcp.json`; suitable for Cursor's Agent Plugins loader | Native loading, OAuth, creation/edit/preview and scoped denial/revocation passed; remaining cases tracked in the client guide |
 | OpenAI submission / ChatGPT | Use `openai.zip`, with explicit CIMD configuration in `mcp.json`; choose **With MCP** in the plugin submission flow | All six workflows passed owner testing in ChatGPT web through a private skills wrapper; public submission and final authorization checks remain |
@@ -25,6 +27,25 @@ For Pi/OpenCode installation and local Ollama provider setup, use the
 [local-harness guide](https://graffalo.io/docs/agents/local-harnesses.md).
 Ollama supplies the model, while the harness calls Graffalo's hosted MCP tools.
 Local inference does not make diagram processing offline.
+
+### Claude Code
+
+Run this in your terminal, then open Claude Code and use `/mcp` to authorize Graffalo.
+
+```sh
+claude plugin install graffalo --marketplace monomyth/graffalo-plugins
+```
+
+For a single session, download [claude.zip](https://github.com/monomyth/graffalo-plugins/releases/download/v0.1.9/claude.zip)
+and run `claude --plugin-dir ./claude.zip` from the download folder.
+Try `/graffalo:graffalo-setup` to check the account and available actions.
+
+The [catalog on main](https://github.com/monomyth/graffalo-plugins/blob/main/.claude-plugin/marketplace.json)
+points to a reviewed commit on the [Claude branch](https://github.com/monomyth/graffalo-plugins/tree/claude).
+This keeps the portable package at the repository root. You can install from
+GitHub independently of Anthropic’s directory.
+
+### Other client formats
 
 The OpenAI build adds the documented `extensions.com.openai.auth` server field.
 The portable build stays within the published Agent Plugins 1.0 MCP schema,

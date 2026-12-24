@@ -36,8 +36,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11330,
-      "sha256": "14db5b0c3777b0bc41c79eba8d50af80beab468f7b9a9b498eca8d24291a9b6a"
+      "bytes": 12639,
+      "sha256": "8333484cc7241b331d2c4243e7de0391226a03c0cf1ab8efc6ab8af77dced544"
     },
     {
       "path": "skills/graffalo-database-schema/SKILL.md",
@@ -68,6 +68,11 @@
       "path": "skills/graffalo-setup/SKILL.md",
       "bytes": 3444,
       "sha256": "9d632fc90e2061080d2859104ee0e58c51dd663fa0de40e538e8a50c75b88cac"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 566,
+      "sha256": "4421cdfe598db7b25e764fd7f54b2cba5bdfbfb2f9ce7dd8c7ee396ffb2f29c8"
     }
   ]
 }
